@@ -25,13 +25,13 @@
 
 export const LightControlPoint = "COMMAND_LIGHT"
 export const BlindControlPoint = "COMMAND_BLIND"
-//export const BlindRotationControlPoint = "COMMAND_BLIND_ROTATION"
 export const HeatControlPoint="COMMAND_TEMPERATURE"
 export const VentiloControlPoint="COMMAND_VENTILATION"
 
 export const LumEndpointName = "LightCmd"
 export const VentiloEndpointName = "FanSpeedCmd"
 export const BlindEndpointName = "BlindCmd"
+export const HeatEndpointName = "VirtualRemoteSP"
 
 
 

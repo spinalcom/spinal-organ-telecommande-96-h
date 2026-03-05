@@ -246,17 +246,43 @@ export class Utils {
                         console.log("Control Point modified:", LightCP.name.get());
                         //await this.bindControlPointCallBack(item);
                         const endpointValue = (await LightCP.element.load()).currentValue.get();
+                        const newvalue = (endpointValue*100).toString();
                         console.log("Endpoint value for", LightCP.name.get(), ":", endpointValue);
                         for (const endp of lightEndpoints) {
                             // add code to update the pourcEndpoint with the value of the control point and to update the updateEndpoint with "1" to trigger the action in bms network
                             //await this.updateEndpointValue(info.pourcEndpoint, endpointValue);
+                            console.log("updating endpoint with value ", ":" , newvalue);
+
+                            await this.updateEndpointValue(endp, newvalue);
+                        }
+
+                    })
+                // }, false);
+            }
+        }
+    }
+    public async BindHeatControlPoint(HeatList: RoomData[]) {
+
+        for (const item of HeatList) {
+            const { room : Room, CP : HeatCP, endpointList : heatEndpoints } = item;
+
+            if (HeatCP != undefined && heatEndpoints.length > 0) {
+                console.log("Binding control point:", HeatCP.name.get(), "for room", Room.name.get());
+                let CPmodifDate = HeatCP.directModificationDate;
+                
+                // Surveiller les modifications pour ce controlPoint
+                this.processBind.addBind(CPmodifDate,
+                    async () => {
+                        console.log("Control Point modified:", HeatCP.name.get());
+                        const endpointValue = (await HeatCP.element.load()).currentValue.get();
+                        console.log("Endpoint value for", HeatCP.name.get(), ":", endpointValue);
+                        for (const endp of heatEndpoints) {
                             console.log("updating endpoint with value ", ":" , endpointValue);
 
                             await this.updateEndpointValue(endp, endpointValue);
                         }
 
                     })
-                // }, false);
             }
         }
     }
@@ -285,7 +311,8 @@ export class Utils {
                     console.log("Control Point modified:", controlPoint.name.get());
                     for (const endpoint of endpoints) {
                         const endpValue = (await controlPoint.element.load()).currentValue.get();
-                        await this.updateEndpointValue(endpoint, endpValue);
+                        const newvalue = (endpValue*1000).toString();
+                        await this.updateEndpointValue(endpoint, newvalue);
                     }
                 });
                 // }, false);
